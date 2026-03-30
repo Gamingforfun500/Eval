@@ -2,24 +2,28 @@ Eq = "12+34*-5-6/8"
 print(eval(Eq))
 ListEq = [] 
 location = 0
-for i in range(len(Eq)): 
-    if Eq[i] == "+": 
-        ListEq.append(float(Eq[location:i])) 
-        ListEq.append(Eq[i]) 
-        location = i+1
-    if Eq[i] == "-":
-        ListEq.append(float(Eq[location:i]))
-        ListEq.append("+")
+for i in Eq: 
+    if i == "+": 
+        ListEq.append("+")      
+    if i == "-":
+        ListEq.append("-")
+    if i == "*":
+        ListEq.append("*")
+    if i == "/":
+        ListEq.append("/")
+    if i.isdigit():
+        ListEq.append(i)
+print(ListEq)
+
+for i in range(len(ListEq)):
+    if ListEq[i].isdigit() and ListEq[i+1].isdigit():
+        ListEq[i] = ListEq[i].join(ListEq[i+1])
         location = i
-    if Eq[i] == "*":
-        ListEq.append(float(Eq[location:i]))
-        ListEq.append(Eq[i])
-        location = i+1
-    if Eq[i] == "/":
-        ListEq.append(float(Eq[location:i]))
-        ListEq.append(Eq[i])
-        location = i+1
+
+
+"""
 ListEq.append(float(Eq[location:])) 
+
 if Eq[-2] == "-":
     ListEq[-1] = ListEq[-1] * -1
 print(ListEq) 
@@ -92,3 +96,4 @@ while l < len(ListEq):
     l += 1
 
 l = 0
+"""
